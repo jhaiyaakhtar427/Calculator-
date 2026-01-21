@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TARIFUL ISLAM</title>
+    <style>
+        /* Android-er moto font */
+        @import url('https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500&display=swap');
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Google Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #1a110f; /* Main Background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .calculator {
+            width: 100%;
+            max-width: 360px;
+            padding: 24px;
+        }
+
+        /* Screen Display Section */
+        .screen {
+            height: 220px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: flex-end;
+            margin-bottom: 20px;
+        }
+
+        .input-text {
+            color: #efdbd5;
+            font-size: 3.5rem;
+            word-wrap: break-word;
+            text-align: right;
+            width: 100%;
+        }
+
+        /* Buttons Grid */
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        button {
+            border: none;
+            height: 78px;
+            width: 78px;
+            border-radius: 50%; /* Circle shape */
+            font-size: 1.6rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        button:active {
+            transform: scale(0.92);
+            filter: brightness(1.2);
+        }
+
+        /* Colors as per screenshot */
+        .num-btn { background-color: #352d2b; color: #efdbd5; } /* Dark Gray-ish Brown */
+        .func-btn { background-color: #553f38; color: #efdbd5; } /* Medium Brown */
+        .ac-btn { background-color: #8b442d; color: #ffdad0; } /* Reddish Brown */
+        .equal-btn { 
+            background-color: #f7e3a0; color: #3e2e00; 
+            border-radius: 28px; /* Slightly rectangular circle */
+        }
+
+        /* Special icons feel */
+        .icon { font-size: 1.8rem; }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <div class="screen">
+        <div class="input-text" id="display">0</div>
+    </div>
+
+    <div class="buttons-grid">
+        <button class="ac-btn" onclick="clearAll()">AC</button>
+        <button class="func-btn" onclick="append('( ')">( )</button>
+        <button class="func-btn" onclick="append('%')">%</button>
+        <button class="func-btn" onclick="append('/')">÷</button>
+
+        <button class="num-btn" onclick="append('7')">7</button>
+        <button class="num-btn" onclick="append('8')">8</button>
+        <button class="num-btn" onclick="append('9')">9</button>
+        <button class="func-btn" onclick="append('*')">×</button>
+
+        <button class="num-btn" onclick="append('4')">4</button>
+        <button class="num-btn" onclick="append('5')">5</button>
+        <button class="num-btn" onclick="append('6')">6</button>
+        <button class="func-btn" onclick="append('-')">−</button>
+
+        <button class="num-btn" onclick="append('1')">1</button>
+        <button class="num-btn" onclick="append('2')">2</button>
+        <button class="num-btn" onclick="append('3')">3</button>
+        <button class="func-btn" onclick="append('+')">+</button>
+
+        <button class="num-btn" onclick="append('0')">0</button>
+        <button class="num-btn" onclick="append('.')">.</button>
+        <button class="num-btn" onclick="backspace()">⌫</button>
+        <button class="equal-btn" onclick="calculate()">=</button>
+    </div>
+</div>
+
+<script>
+    let display = document.getElementById('display');
+
+    function append(char) {
+        if (display.innerText === '0' && char !== '.') {
+            display.innerText = char;
+        } else {
+            display.innerText += char;
+        }
+    }
+
+    function clearAll() {
+        display.innerText = '0';
+    }
+
+    function backspace() {
+        let current = display.innerText;
+        if (current.length > 1) {
+            display.innerText = current.slice(0, -1);
+        } else {
+            display.innerText = '0';
+        }
+    }
+
+    function calculate() {
+        try {
+            // Evaluates the string
+            display.innerText = eval(display.innerText);
+        } catch {
+            display.innerText = "Error";
+            setTimeout(clearAll, 1000);
+        }
+    }
+</script>
+
+</body>
+</html>
