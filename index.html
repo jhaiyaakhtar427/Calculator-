@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TARIFUL ISLAM</title>
+    <title>TARIFUL ISLAM - Calculator</title>
     <style>
         /* Android-er moto font */
         @import url('https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500&display=swap');
@@ -29,9 +29,20 @@
             padding: 24px;
         }
 
+        /* User Name Styling */
+        .user-name {
+            color: #8b442d; /* AC button er color er sathe match kore */
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            padding-left: 5px;
+            text-transform: uppercase;
+        }
+
         /* Screen Display Section */
         .screen {
-            height: 220px;
+            height: 180px; /* Thoda adjust kora hoyeche space rakhar jonno */
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
@@ -73,17 +84,15 @@
             filter: brightness(1.2);
         }
 
-        /* Colors as per screenshot */
-        .num-btn { background-color: #352d2b; color: #efdbd5; } /* Dark Gray-ish Brown */
-        .func-btn { background-color: #553f38; color: #efdbd5; } /* Medium Brown */
-        .ac-btn { background-color: #8b442d; color: #ffdad0; } /* Reddish Brown */
+        /* Colors */
+        .num-btn { background-color: #352d2b; color: #efdbd5; } 
+        .func-btn { background-color: #553f38; color: #efdbd5; } 
+        .ac-btn { background-color: #8b442d; color: #ffdad0; } 
         .equal-btn { 
             background-color: #f7e3a0; color: #3e2e00; 
-            border-radius: 28px; /* Slightly rectangular circle */
+            border-radius: 28px; 
         }
 
-        /* Special icons feel */
-        .icon { font-size: 1.8rem; }
     </style>
 </head>
 <body>
@@ -92,6 +101,8 @@
     <div class="screen">
         <div class="input-text" id="display">0</div>
     </div>
+
+    <div class="user-name">TARIFUL ISLAM</div>
 
     <div class="buttons-grid">
         <button class="ac-btn" onclick="clearAll()">AC</button>
@@ -148,7 +159,9 @@
     function calculate() {
         try {
             // Evaluates the string
-            display.innerText = eval(display.innerText);
+            // Replace visual symbols for evaluation
+            let result = display.innerText.replace('÷', '/').replace('×', '*').replace('−', '-');
+            display.innerText = eval(result);
         } catch {
             display.innerText = "Error";
             setTimeout(clearAll, 1000);
