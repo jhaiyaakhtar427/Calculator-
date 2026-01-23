@@ -70,7 +70,6 @@
             margin-bottom: 20px;
         }
 
-        /* Name Styling */
         .user-name {
             color: #8b442d;
             font-size: 0.9rem;
@@ -99,12 +98,27 @@
             color: white;
             font-size: 1.1rem;
             outline: none;
+            text-align: center;
         }
 
         #qrcode-display {
             background: white;
             padding: 20px;
             border-radius: 15px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .download-btn {
+            background-color: #f7e3a0;
+            color: #3e2e00;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            display: none; /* Show only when QR is ready */
         }
 
         /* Calculator Styles */
@@ -128,26 +142,19 @@
 
     <div id="qr-section" class="app-section">
         <button class="back-btn" onclick="goHome()">← Back to Home</button>
-        
         <div class="user-name">TARIFUL ISLAM</div>
-
         <div class="qr-wrapper">
-            <input type="text" id="qrcode-input" placeholder="Type text for QR..." oninput="generateQR()">
+            <input type="text" id="qrcode-input" placeholder="Type to generate QR..." oninput="generateQR()">
             <div id="qrcode-display"></div>
-            <p style="color: #8b442d; font-size: 0.8rem;">Pase QR Code dekhabe</p>
+            <button id="download-btn" class="download-btn" onclick="downloadQR()">Download QR Code</button>
         </div>
     </div>
 
     <div id="calc-section" class="app-section">
         <button class="back-btn" onclick="goHome()">← Back to Home</button>
-        
         <div class="calculator">
-            <div class="screen">
-                <div class="input-text" id="display">0</div>
-            </div>
-            
+            <div class="screen"><div class="input-text" id="display">0</div></div>
             <div class="user-name">TARIFUL ISLAM</div>
-
             <div class="buttons-grid">
                 <button class="calc-btn ac-btn" onclick="clearAll()">AC</button>
                 <button class="calc-btn func-btn" onclick="append('( ')">( )</button>
@@ -185,20 +192,40 @@
             document.querySelectorAll('.app-section').forEach(sec => sec.style.display = 'none');
         }
 
+        // QR Code Logic
         var qrcode = new QRCode(document.getElementById("qrcode-display"), {
-            width: 180,
-            height: 180
+            width: 200,
+            height: 200
         });
 
         function generateQR() {
             var val = document.getElementById("qrcode-input").value;
+            var btn = document.getElementById("download-btn");
             if(val.trim() === "") {
                 qrcode.clear();
+                btn.style.display = "none";
             } else {
                 qrcode.makeCode(val);
+                btn.style.display = "block";
             }
         }
 
+        function downloadQR() {
+            // QR Code image source pete ektu deri hote pare tai timeout dewa
+            setTimeout(() => {
+                const qrImg = document.querySelector('#qrcode-display img');
+                if (qrImg) {
+                    const link = document.createElement('a');
+                    link.href = qrImg.src;
+                    link.download = 'qrcode_tariful.png';
+                    link.click();
+                } else {
+                    alert("Please generate a QR code first!");
+                }
+            }, 100);
+        }
+
+        // Calculator Logic
         let display = document.getElementById('display');
         function append(char) {
             if (display.innerText === '0' && char !== '.') { display.innerText = char; } 
