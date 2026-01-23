@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TARIFUL ISLAM - Calculator</title>
+    <title>Multi-Tool - Tariful Islam</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <style>
-        /* Android-er moto font */
         @import url('https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500&display=swap');
 
         * {
@@ -16,158 +16,210 @@
         }
 
         body {
-            background-color: #1a110f; /* Main Background */
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-        }
-
-        .calculator {
-            width: 100%;
-            max-width: 360px;
-            padding: 24px;
-        }
-
-        /* User Name Styling */
-        .user-name {
-            color: #8b442d; /* AC button er color er sathe match kore */
-            font-size: 0.9rem;
-            font-weight: 500;
-            letter-spacing: 2px;
-            margin-bottom: 8px;
-            padding-left: 5px;
-            text-transform: uppercase;
-        }
-
-        /* Screen Display Section */
-        .screen {
-            height: 180px; /* Thoda adjust kora hoyeche space rakhar jonno */
+            background-color: #1a110f;
+            color: #efdbd5;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
-            justify-content: flex-end;
-            align-items: flex-end;
-            margin-bottom: 20px;
-        }
-
-        .input-text {
-            color: #efdbd5;
-            font-size: 3.5rem;
-            word-wrap: break-word;
-            text-align: right;
-            width: 100%;
-        }
-
-        /* Buttons Grid */
-        .buttons-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 14px;
-        }
-
-        button {
-            border: none;
-            height: 78px;
-            width: 78px;
-            border-radius: 50%; /* Circle shape */
-            font-size: 1.6rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: transform 0.1s ease;
-            display: flex;
-            justify-content: center;
             align-items: center;
         }
 
-        button:active {
-            transform: scale(0.92);
-            filter: brightness(1.2);
+        /* Home Screen Styling */
+        #home-screen {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 80vh; 
+            gap: 25px;
+            width: 100%;
         }
 
-        /* Colors */
+        .menu-btn {
+            width: 85%;
+            max-width: 400px;
+            padding: 45px 20px;
+            font-size: 1.6rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .qr-menu { background-color: #553f38; color: #efdbd5; }
+        .calc-menu { background-color: #8b442d; color: #ffdad0; }
+
+        .menu-btn:active { transform: scale(0.95); }
+
+        /* App Sections */
+        .app-section { 
+            display: none; 
+            width: 100%; 
+            flex-direction: column; 
+            align-items: center; 
+            padding: 20px;
+        }
+
+        /* BACK BUTTON STYLING */
+        .back-btn {
+            align-self: flex-start;
+            background-color: #352d2b;
+            color: #efdbd5;
+            border: 1px solid #553f38;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: 0.2s;
+        }
+
+        .back-btn:hover { background-color: #553f38; }
+
+        /* QR Code Layout */
+        .qr-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        #qrcode-input {
+            padding: 18px;
+            width: 300px;
+            border-radius: 15px;
+            border: 2px solid #553f38;
+            background: #2a1f1d;
+            color: white;
+            font-size: 1.1rem;
+            outline: none;
+        }
+
+        #qrcode-display {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        /* Calculator Styles */
+        .calculator { width: 100%; max-width: 360px; }
+        .user-name { color: #8b442d; font-size: 0.9rem; font-weight: 500; letter-spacing: 2px; margin-bottom: 8px; text-transform: uppercase; }
+        .screen { height: 160px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-end; margin-bottom: 20px; }
+        .input-text { color: #efdbd5; font-size: 3.5rem; word-wrap: break-word; text-align: right; width: 100%; }
+        .buttons-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+        .calc-btn { border: none; height: 75px; width: 75px; border-radius: 50%; font-size: 1.6rem; font-weight: 500; cursor: pointer; display: flex; justify-content: center; align-items: center; transition: 0.1s; }
         .num-btn { background-color: #352d2b; color: #efdbd5; } 
         .func-btn { background-color: #553f38; color: #efdbd5; } 
         .ac-btn { background-color: #8b442d; color: #ffdad0; } 
-        .equal-btn { 
-            background-color: #f7e3a0; color: #3e2e00; 
-            border-radius: 28px; 
-        }
-
+        .equal-btn { background-color: #f7e3a0; color: #3e2e00; border-radius: 28px; }
+        .calc-btn:active { transform: scale(0.9); }
     </style>
 </head>
 <body>
 
-<div class="calculator">
-    <div class="screen">
-        <div class="input-text" id="display">0</div>
+    <div id="home-screen">
+        <button class="menu-btn qr-menu" onclick="openApp('qr-section')">1 : QR Code Generator</button>
+        <button class="menu-btn calc-menu" onclick="openApp('calc-section')">2 : Calculator</button>
     </div>
 
-    <div class="user-name">TARIFUL ISLAM</div>
-
-    <div class="buttons-grid">
-        <button class="ac-btn" onclick="clearAll()">AC</button>
-        <button class="func-btn" onclick="append('( ')">( )</button>
-        <button class="func-btn" onclick="append('%')">%</button>
-        <button class="func-btn" onclick="append('/')">÷</button>
-
-        <button class="num-btn" onclick="append('7')">7</button>
-        <button class="num-btn" onclick="append('8')">8</button>
-        <button class="num-btn" onclick="append('9')">9</button>
-        <button class="func-btn" onclick="append('*')">×</button>
-
-        <button class="num-btn" onclick="append('4')">4</button>
-        <button class="num-btn" onclick="append('5')">5</button>
-        <button class="num-btn" onclick="append('6')">6</button>
-        <button class="func-btn" onclick="append('-')">−</button>
-
-        <button class="num-btn" onclick="append('1')">1</button>
-        <button class="num-btn" onclick="append('2')">2</button>
-        <button class="num-btn" onclick="append('3')">3</button>
-        <button class="func-btn" onclick="append('+')">+</button>
-
-        <button class="num-btn" onclick="append('0')">0</button>
-        <button class="num-btn" onclick="append('.')">.</button>
-        <button class="num-btn" onclick="backspace()">⌫</button>
-        <button class="equal-btn" onclick="calculate()">=</button>
+    <div id="qr-section" class="app-section">
+        <button class="back-btn" onclick="goHome()">← Back to Home</button>
+        <div class="qr-wrapper">
+            <h2 style="color: #8b442d;">QR Generator</h2>
+            <input type="text" id="qrcode-input" placeholder="Lekhar box..." oninput="generateQR()">
+            <div id="qrcode-display"></div>
+            <p style="font-size: 0.8rem; color: #8b442d;">Pase QR Code dekhabe</p>
+        </div>
     </div>
-</div>
 
-<script>
-    let display = document.getElementById('display');
+    <div id="calc-section" class="app-section">
+        <button class="back-btn" onclick="goHome()">← Back to Home</button>
+        
+        <div class="calculator">
+            <div class="screen">
+                <div class="input-text" id="display">0</div>
+            </div>
+            <div class="user-name">TARIFUL ISLAM</div>
+            <div class="buttons-grid">
+                <button class="calc-btn ac-btn" onclick="clearAll()">AC</button>
+                <button class="calc-btn func-btn" onclick="append('( ')">( )</button>
+                <button class="calc-btn func-btn" onclick="append('%')">%</button>
+                <button class="calc-btn func-btn" onclick="append('/')">÷</button>
+                <button class="calc-btn num-btn" onclick="append('7')">7</button>
+                <button class="calc-btn num-btn" onclick="append('8')">8</button>
+                <button class="calc-btn num-btn" onclick="append('9')">9</button>
+                <button class="calc-btn func-btn" onclick="append('*')">×</button>
+                <button class="calc-btn num-btn" onclick="append('4')">4</button>
+                <button class="calc-btn num-btn" onclick="append('5')">5</button>
+                <button class="calc-btn num-btn" onclick="append('6')">6</button>
+                <button class="calc-btn func-btn" onclick="append('-')">−</button>
+                <button class="calc-btn num-btn" onclick="append('1')">1</button>
+                <button class="calc-btn num-btn" onclick="append('2')">2</button>
+                <button class="calc-btn num-btn" onclick="append('3')">3</button>
+                <button class="calc-btn func-btn" onclick="append('+')">+</button>
+                <button class="calc-btn num-btn" onclick="append('0')">0</button>
+                <button class="calc-btn num-btn" onclick="append('.')">.</button>
+                <button class="calc-btn num-btn" onclick="backspace()">⌫</button>
+                <button class="calc-btn equal-btn" onclick="calculate()">=</button>
+            </div>
+        </div>
+    </div>
 
-    function append(char) {
-        if (display.innerText === '0' && char !== '.') {
-            display.innerText = char;
-        } else {
-            display.innerText += char;
+    <script>
+        // NAVIGATION LOGIC
+        function openApp(id) {
+            document.getElementById('home-screen').style.display = 'none';
+            document.querySelectorAll('.app-section').forEach(sec => sec.style.display = 'none');
+            document.getElementById(id).style.display = 'flex';
         }
-    }
 
-    function clearAll() {
-        display.innerText = '0';
-    }
-
-    function backspace() {
-        let current = display.innerText;
-        if (current.length > 1) {
-            display.innerText = current.slice(0, -1);
-        } else {
-            display.innerText = '0';
+        function goHome() {
+            document.getElementById('home-screen').style.display = 'flex';
+            document.querySelectorAll('.app-section').forEach(sec => sec.style.display = 'none');
         }
-    }
 
-    function calculate() {
-        try {
-            // Evaluates the string
-            // Replace visual symbols for evaluation
-            let result = display.innerText.replace('÷', '/').replace('×', '*').replace('−', '-');
-            display.innerText = eval(result);
-        } catch {
-            display.innerText = "Error";
-            setTimeout(clearAll, 1000);
+        // QR CODE LOGIC
+        var qrcode = new QRCode(document.getElementById("qrcode-display"), {
+            width: 160,
+            height: 160
+        });
+
+        function generateQR() {
+            var val = document.getElementById("qrcode-input").value;
+            if(val.trim() === "") {
+                qrcode.clear();
+            } else {
+                qrcode.makeCode(val);
+            }
         }
-    }
-</script>
 
+        // CALCULATOR LOGIC
+        let display = document.getElementById('display');
+        function append(char) {
+            if (display.innerText === '0' && char !== '.') {
+                display.innerText = char;
+            } else {
+                display.innerText += char;
+            }
+        }
+        function clearAll() { display.innerText = '0'; }
+        function backspace() {
+            let cur = display.innerText;
+            display.innerText = cur.length > 1 ? cur.slice(0, -1) : '0';
+        }
+        function calculate() {
+            try {
+                let res = display.innerText.replace('÷', '/').replace('×', '*').replace('−', '-');
+                display.innerText = eval(res);
+            } catch {
+                display.innerText = "Error";
+                setTimeout(clearAll, 1000);
+            }
+        }
+    </script>
 </body>
 </html>
